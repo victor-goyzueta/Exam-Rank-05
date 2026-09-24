@@ -6,7 +6,7 @@
 /*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 03:07:08 by luferna3          #+#    #+#             */
-/*   Updated: 2026/09/24 17:07:10 by vgoyzuet         ###   ########.fr       */
+/*   Updated: 2026/09/24 17:18:09 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,7 @@ bigint::bigint(unsigned int n)
 
 bigint::bigint(const bigint& other) :_str(other.get_str()) {}
 
-bigint& bigint::operator=(const bigint& other)
-{
-	if (this != &other)
-		_str = other.get_str();
-	return (*this);
-}
-
 bigint::~bigint() {}
-
 
 std::string bigint::get_str() const
 {
@@ -53,6 +45,13 @@ void bigint::validate()
 		i++;
 	if (i > 0)
 		_str.erase(0, i);
+}
+
+bigint& bigint::operator=(const bigint& other)
+{
+	if (this != &other)
+		_str = other.get_str();
+	return (*this);
 }
 
 bigint& bigint::operator++()
@@ -154,7 +153,6 @@ bool bigint::operator>(const bigint& other) const
 {
 	return (other < *this);
 }
-
 
 bool bigint::operator<=(const bigint& other) const
 {
