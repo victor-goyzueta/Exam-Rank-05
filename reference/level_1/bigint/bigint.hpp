@@ -6,7 +6,7 @@
 /*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 03:07:04 by luferna3          #+#    #+#             */
-/*   Updated: 2026/09/24 17:17:13 by vgoyzuet         ###   ########.fr       */
+/*   Updated: 2026/09/24 18:08:20 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ class bigint
 		bigint&	operator++();
 		bigint	operator++(int);
 		
-		bigint&	operator+=(const bigint& other);
 		bigint	operator+(const bigint& other) const;
+		bigint&	operator+=(const bigint& other);
 		
 		bigint&	operator>>=(const bigint& obj);
 		bigint&	operator<<=(unsigned int n);

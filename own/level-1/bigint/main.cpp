@@ -1,7 +1,6 @@
 
 #include "bigint.hpp"
 
-
 int main()
 { 
 	const bigint a(42);

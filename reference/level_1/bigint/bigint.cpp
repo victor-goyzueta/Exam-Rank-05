@@ -6,7 +6,7 @@
 /*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 03:07:08 by luferna3          #+#    #+#             */
-/*   Updated: 2026/09/24 17:18:09 by vgoyzuet         ###   ########.fr       */
+/*   Updated: 2026/09/24 18:12:10 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ bigint::bigint(unsigned int n)
 	validate();
 }
 
-bigint::bigint(const bigint& other) :_str(other.get_str()) {}
+bigint::bigint(const bigint& other) : _str(other.get_str()) {}
 
 bigint::~bigint() {}
 
@@ -77,6 +77,35 @@ static unsigned long long str_to_number(const std::string& str)
 	return (result);
 }
 
+bigint bigint::operator+(const bigint& other) const
+{
+	bigint	tmp(*this);
+	tmp += other;
+	return (tmp);
+}
+
+bigint& bigint::operator+=(const bigint& other)
+{
+	int i = _str.size() - 1;
+	int j = other._str.size() - 1;
+	int carry = 0;
+	std::string	result;
+	
+	while (i >= 0 || j >= 0 || carry)
+	{
+		int d1 = (i >= 0) ? _str[i] - '0' : 0;
+		int d2 = (j >= 0) ? other._str[j] - '0' : 0;
+		int sum = d1 + d2 + carry;
+		result += (sum % 10) + '0';
+		carry = sum / 10;
+		i--;
+		j--;
+	}
+	std::reverse(result.begin(), result.end());
+	_str = result;
+	return (*this);
+}
+
 bigint& bigint::operator>>=(const bigint& obj)
 {
 	unsigned long long shift = str_to_number(obj._str);
@@ -101,35 +130,6 @@ bigint bigint::operator<<(unsigned int shift) const
 	if (tmp._str != "0")
 		tmp._str.append(shift, '0');
 	return (tmp);
-}
-
-bigint bigint::operator+(const bigint& other) const
-{
-	bigint	tmp(*this);
-	tmp += other;
-	return (tmp);
-}
-
-bigint& bigint::operator+=(const bigint& other)
-{
-	int i = _str.size() - 1;
-	int j = other._str.size() - 1;
-	int carry = 0;
-	std::string	result;
-	
-	while (i >= 0 || j >= 0 || carry)
-	{
-		int d1 = (i >= 0) ? _str[i] - '0' : 0;
-		int d2 = (j >= 0) ? other._str[j] -'0' : 0;
-		int sum = d1 + d2 + carry;
-		result += (sum % 10) + '0';
-		carry = sum / 10;
-		i--;
-		j--;
-	}
-	std::reverse(result.begin(), result.end());
-	_str = result;
-	return (*this);
 }
 
 bool bigint::operator==(const bigint& other) const
