@@ -3,19 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   bigint.cpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: luferna3 <luferna3@student.42.fr>          +#+  +:+       +#+        */
+/*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 03:07:08 by luferna3          #+#    #+#             */
-/*   Updated: 2026/03/13 03:49:57 by luferna3         ###   ########.fr       */
+/*   Updated: 2026/09/24 17:07:10 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bigint.hpp"
 
-bigint::bigint() : _str("0")
-{
-	
-}
+bigint::bigint() : _str("0") {}
 
 bigint::bigint(unsigned int n)
 {
@@ -30,10 +27,7 @@ bigint::bigint(unsigned int n)
 	validate();
 }
 
-bigint::bigint(const bigint& other) :_str(other.get_str())
-{
-	
-}
+bigint::bigint(const bigint& other) :_str(other.get_str()) {}
 
 bigint& bigint::operator=(const bigint& other)
 {
@@ -42,10 +36,7 @@ bigint& bigint::operator=(const bigint& other)
 	return (*this);
 }
 
-bigint::~bigint()
-{
-	
-}
+bigint::~bigint() {}
 
 
 std::string bigint::get_str() const
