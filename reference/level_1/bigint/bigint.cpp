@@ -6,7 +6,7 @@
 /*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 03:07:08 by luferna3          #+#    #+#             */
-/*   Updated: 2026/09/24 18:12:10 by vgoyzuet         ###   ########.fr       */
+/*   Updated: 2026/09/28 19:22:17 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,16 +67,6 @@ bigint bigint::operator++(int)
 	return (tmp);
 }
 
-static unsigned long long str_to_number(const std::string& str)
-{
-	unsigned long long result = 0;
-	if (str.empty() || str == "0")
-		return (0);
-	for (size_t i = 0; i < str.size(); i++)
-		result = result * 10 + (str[i] - '0');
-	return (result);
-}
-
 bigint bigint::operator+(const bigint& other) const
 {
 	bigint	tmp(*this);
@@ -104,6 +94,16 @@ bigint& bigint::operator+=(const bigint& other)
 	std::reverse(result.begin(), result.end());
 	_str = result;
 	return (*this);
+}
+
+static unsigned long long str_to_number(const std::string& str)
+{
+	unsigned long long result = 0;
+	if (str.empty() || str == "0")
+		return (0);
+	for (size_t i = 0; i < str.size(); i++)
+		result = result * 10 + (str[i] - '0');
+	return (result);
 }
 
 bigint& bigint::operator>>=(const bigint& obj)
