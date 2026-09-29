@@ -30,6 +30,8 @@ std::string	bigint::getString() const { return _str; }
 
 bigint::bigint(const bigint& other) : _str(other.getString()) {}
 
+bigint::~bigint() {}
+
 bigint& bigint::operator=(const bigint& other)
 {
 	if (this != &other)
