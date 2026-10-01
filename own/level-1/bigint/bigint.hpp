@@ -1,8 +1,8 @@
-#pragma  once
+#pragma once
 
 #include <string>
-#include <sstream>
 #include <iostream>
+#include <sstream>
 #include <algorithm>
 
 class bigint
@@ -23,6 +23,21 @@ class bigint
 
 		bigint	operator+(const bigint& other) const;
 		bigint&	operator+=(const bigint& other);
+
+		bigint&	operator++();
+		bigint	operator++(int);
+
+		bigint	operator<<(unsigned int n) const;
+		bigint&	operator<<=(unsigned int n);
+		bigint&	operator>>=(const bigint& other);
+
+
+		bool	operator==(const bigint& other) const;
+		bool	operator!=(const bigint& other) const;
+		bool	operator<(const bigint& other) const;
+		bool	operator>(const bigint& other) const;
+		bool	operator<=(const bigint& other) const;
+		bool	operator>=(const bigint& other) const;
 };
 
-std::ostream& operator<<(std::ostream& os, const bigint& toPrint);
+std::ostream&	operator<<(std::ostream& os, const bigint& toPrint);

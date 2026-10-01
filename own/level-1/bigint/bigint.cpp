@@ -10,14 +10,14 @@ void	bigint::validate()
 	while (i < _str.size() && _str[i] == '0')
 		i++;
 	if (i > 0)
-		_str.erase(0, i);	
+		_str.erase(0, i);
 }
 
 bigint::bigint(unsigned int n)
 {
 	if (n == 0)
 	{
-		_str == "0";
+		_str = "0";
 		return ;
 	}
 	std::ostringstream ss;
@@ -28,11 +28,11 @@ bigint::bigint(unsigned int n)
 
 std::string	bigint::getString() const { return _str; }
 
-bigint::bigint(const bigint& other) : _str(other.getString()) {}
+bigint::bigint(const bigint& copy) : _str(copy.getString()) {}
 
 bigint::~bigint() {}
 
-bigint& bigint::operator=(const bigint& other)
+bigint&	bigint::operator=(const bigint& other)
 {
 	if (this != &other)
 		_str = other.getString();
@@ -41,34 +41,47 @@ bigint& bigint::operator=(const bigint& other)
 
 bigint	bigint::operator+(const bigint& other) const
 {
-	bigint tmp(*this);
+	bigint(tmp) = *this;
 	tmp += other;
-	return (tmp);
+	return tmp;
 }
 
 bigint&	bigint::operator+=(const bigint& other)
 {
 	int	i = _str.size() - 1;
-	int	j = other.getString().size() - 1;
+	int j = other.getString().size() - 1;
 	int carry = 0;
-	std::string result;
+	std::string	result;
 	while (i >= 0 || j >= 0 || carry)
 	{
 		int d1 = (i >= 0) ? _str[i] - '0' : 0;
-		int d2 = (j >= 0) ? other.getString()[j] - '0' : 0;
+		int	d2 = (j >= 0) ? other.getString()[j] - '0' : 0;
 		int sum = d1 + d2 + carry;
-		result += (sum % 10) + '0';
-		carry = sum / 10;
+		result = (sum % 10) + '0';
+		carry = (sum / 10);
 		i--;
 		j--;
 	}
 	std::reverse(result.begin(), result.end());
 	_str = result;
-	return (*this);
+	return *this;
+}
+
+bigint&	bigint::operator++()
+{
+	*this += bigint(1);
+	return *this;
+}
+
+bigint bigint::operator++(int)
+{
+	bigint(tmp) = *this;
+	*this += bigint(1);
+	return tmp;
 }
 
 std::ostream&	operator<<(std::ostream& os, const bigint& toPrint)
 {
-	os << toPrint;
+	os << toPrint.getString();
 	return (os);
 }
