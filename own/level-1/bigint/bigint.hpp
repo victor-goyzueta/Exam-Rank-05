@@ -31,7 +31,6 @@ class bigint
 		bigint&	operator<<=(unsigned int n);
 		bigint&	operator>>=(const bigint& other);
 
-
 		bool	operator==(const bigint& other) const;
 		bool	operator!=(const bigint& other) const;
 		bool	operator<(const bigint& other) const;
