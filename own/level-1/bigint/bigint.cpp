@@ -86,7 +86,42 @@ bigint&	bigint::operator+=(const bigint& other)
 	return *this;
 }
 
-//
+bigint	bigint::operator<<(unsigned int n) const
+{
+	bigint	tmp(*this);
+	if (tmp._str != "0")
+		tmp._str.append(n, '0');
+	return tmp;
+}
+
+bigint&	bigint::operator<<=(unsigned int n)
+{
+	if (_str != "0")
+		_str.append(n, '0');
+	return *this;
+}
+
+static unsigned long long str_to_number(const std::string& str)
+{
+	unsigned long long result = 0;
+
+	if (str.empty() || str == "0")
+		return 0;
+	for (size_t i = 0; i < str.size(); i++)
+		result *= 10 + (str[i] - '0');
+	return result;
+}
+
+bigint&	bigint::operator>>=(const bigint& other)
+{
+	unsigned long long	n = str_to_number(other.getString());
+
+	if (n >= _str.size())
+		_str = "0";
+	else
+		_str.erase(_str.size() - n, n);
+	return *this;
+}
 
 std::ostream&	operator<<(std::ostream& os, const bigint& toPrint)
 {
