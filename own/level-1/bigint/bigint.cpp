@@ -85,3 +85,11 @@ bigint&	bigint::operator+=(const bigint& other)
 	_str = result;
 	return *this;
 }
+
+//
+
+std::ostream&	operator<<(std::ostream& os, const bigint& toPrint)
+{
+	os << toPrint.getString();
+	return os;
+}
