@@ -6,7 +6,7 @@ void	bigint::validate()
 {
 	if (_str.empty() || _str == "0")
 		return ;
-	size_t i = 0;
+	size_t	i = 0;
 	while (i < _str.size() && _str[i] == '0')
 		i++;
 	if (i > 0)
@@ -20,7 +20,7 @@ bigint::bigint(unsigned int n)
 		_str = "0";
 		return ;
 	}
-	std::ostringstream ss;
+	std::stringstream	ss;
 	ss << n;
 	_str = ss.str();
 	validate();
@@ -32,11 +32,24 @@ bigint::bigint(const bigint& copy) : _str(copy.getString()) {}
 
 bigint::~bigint() {}
 
-bigint&	bigint::operator=(const bigint& other)
+bigint& bigint::operator=(const bigint& other)
 {
 	if (this != &other)
 		_str = other.getString();
 	return *this;
+}
+
+bigint&	bigint::operator++()
+{
+	*this += bigint(1);
+	return *this;
+}
+
+bigint	bigint::operator++(int)
+{
+	bigint tmp(*this);
+	*this += bigint(1);
+	return tmp;
 }
 
 bigint	bigint::operator+(const bigint& other) const
@@ -51,9 +64,9 @@ bigint&	bigint::operator+=(const bigint& other)
 	std::string s1 = _str;
 	std::string s2 = other.getString();
 
-	int i = s1.size() - 1;
-	int	j = s2.size() - 1;
-	int	carry = 0;
+	int	i = s1.size() - 1;
+	int j = s2.size() - 1;
+	int carry = 0;
 
 	std::string result;
 
@@ -67,26 +80,8 @@ bigint&	bigint::operator+=(const bigint& other)
 		i--;
 		j--;
 	}
+	
 	std::reverse(result.begin(), result.end());
 	_str = result;
 	return *this;
-}
-
-bigint&	bigint::operator++()
-{
-	*this += bigint(1);
-	return (*this);
-}
-
-bigint	bigint::operator++(int)
-{
-	bigint tmp(*this);
-	*this += bigint(1);
-	return tmp;
-}
-
-std::ostream&	operator<<(std::ostream& os, const bigint& toPrint)
-{
-	os << toPrint.getString();
-	return os;
 }
