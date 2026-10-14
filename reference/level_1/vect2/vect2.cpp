@@ -3,29 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   vect2.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: luferna3 <luferna3@student.42.fr>          +#+  +:+       +#+        */
+/*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 01:56:25 by luferna3          #+#    #+#             */
-/*   Updated: 2026/03/13 03:48:35 by luferna3         ###   ########.fr       */
+/*   Updated: 2026/10/14 22:54:52 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "vect2.hpp"
 
-vect2::vect2() : _x(0), _y(0)
-{
-	
-}
+vect2::vect2() : _x(0), _y(0) {}
 
-vect2::vect2(int x, int y) : _x(x), _y(y)
-{
-	
-}
+vect2::vect2(int x, int y) : _x(x), _y(y) {}
 
-vect2::vect2(const vect2& other) : _x(other._x), _y(other._y)
-{
-	
-}
+vect2::vect2(const vect2& other) : _x(other._x), _y(other._y) {}
 
 vect2&	vect2::operator=(const vect2& other)
 {
@@ -37,10 +28,7 @@ vect2&	vect2::operator=(const vect2& other)
 	return (*this);
 }
 
-vect2::~vect2()
-{
-	
-}
+vect2::~vect2() {}
 
 int		vect2::operator[](int index) const
 {
