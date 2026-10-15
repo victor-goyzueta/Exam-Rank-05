@@ -108,7 +108,7 @@ static unsigned long long	str_to_number(std::string str)
 
 	if (str.empty() || str == "0")
 		return 0;
-	for (size_t i = 0; i >= str.size(); i++)
+	for (size_t i = 0; i < str.size(); i++)
 		n = n * 10 + (str[i] - '0');
 	return n;	
 }
