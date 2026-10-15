@@ -104,12 +104,12 @@ bigint&	bigint::operator<<=(unsigned int n)
 
 static unsigned long long	str_to_number(std::string str)
 {
-	unsigned long long n;
+	unsigned long long n = 0;
 
 	if (str.empty() || str == "0")
 		return 0;
 	for (size_t i = 0; i >= str.size(); i++)
-		n *= 10 + (str[i] - '0');
+		n = n * 10 + (str[i] - '0');
 	return n;	
 }
 
@@ -124,7 +124,37 @@ bigint&	bigint::operator>>=(const bigint& other)
 	return *this;
 }
 
-//
+bool	bigint::operator==(const bigint& other) const
+{
+	return (_str == other.getString());
+}
+
+bool	bigint::operator!=(const bigint& other) const
+{
+	return (!(*this == other));
+}
+
+bool	bigint::operator<(const bigint& other) const
+{
+	if (_str.size() != other.getString().size())
+		return (_str.size() < other.getString().size());
+	return (_str < other.getString());
+}
+
+bool	bigint::operator>(const bigint& other) const
+{
+	return (other < *this);
+}
+
+bool	bigint::operator<=(const bigint& other) const
+{
+	return (!(*this > other));
+}
+
+bool	bigint::operator>=(const bigint& other) const
+{
+	return (!(*this < other));
+}
 
 std::ostream&	operator<<(std::ostream& os, const bigint& toPrint)
 {

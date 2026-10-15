@@ -1,4 +1,3 @@
-
 #include "bigint.hpp"
 
 int main()
