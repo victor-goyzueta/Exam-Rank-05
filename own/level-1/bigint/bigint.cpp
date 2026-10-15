@@ -110,7 +110,7 @@ static unsigned long long	str_to_number(std::string str)
 		return 0;
 	for (size_t i = 0; i < str.size(); i++)
 		n = n * 10 + (str[i] - '0');
-	return n;	
+	return n;
 }
 
 bigint&	bigint::operator>>=(const bigint& other)
