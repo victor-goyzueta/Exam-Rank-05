@@ -18,11 +18,11 @@ class bigint
 
 		bigint&	operator=(const bigint& other);
 
-		bigint&	operator++();
-		bigint	operator++(int);
-
 		bigint	operator+(const bigint& other) const;
 		bigint&	operator+=(const bigint& other);
+
+		bigint&	operator++();
+		bigint	operator++(int);
 
 		bigint	operator<<(unsigned int n) const;
 		bigint&	operator<<=(unsigned int n);
@@ -30,10 +30,10 @@ class bigint
 
 		bool	operator==(const bigint& other) const;
 		bool	operator!=(const bigint& other) const;
-		bool	operator<=(const bigint& other) const;
-		bool	operator>=(const bigint& other) const;
 		bool	operator<(const bigint& other) const;
 		bool	operator>(const bigint& other) const;
+		bool	operator<=(const bigint& other) const;
+		bool	operator>=(const bigint& other) const;
 
 		void		validate();
 		std::string	getString() const;

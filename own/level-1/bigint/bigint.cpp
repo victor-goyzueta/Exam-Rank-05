@@ -6,7 +6,7 @@ void	bigint::validate()
 {
 	if (_str.empty() || _str == "0")
 		return ;
-	size_t	i = 0;
+	size_t i = 0;
 	while (i < _str.size() && _str[i] == '0')
 		i++;
 	if (i > 0)
@@ -20,7 +20,7 @@ bigint::bigint(unsigned int n)
 		_str = "0";
 		return ;
 	}
-	std::stringstream	ss;
+	std::ostringstream ss;
 	ss << n;
 	_str = ss.str();
 	validate();
@@ -32,10 +32,44 @@ bigint::bigint(const bigint& copy) : _str(copy.getString()) {}
 
 bigint::~bigint() {}
 
-bigint& bigint::operator=(const bigint& other)
+bigint&	bigint::operator=(const bigint& other)
 {
 	if (this != &other)
 		_str = other.getString();
+	return *this;
+}
+
+bigint	bigint::operator+(const bigint& other) const
+{
+	bigint tmp(*this);
+
+	tmp += other;
+	return tmp;
+}
+
+bigint&	bigint::operator+=(const bigint& other)
+{
+	std::string s1 = _str;
+	std::string s2 = other.getString();
+
+	int i = s1.size() - 1;
+	int j = s2.size() - 1;
+	int carry = 0;
+
+	std::string result;
+
+	while (i >= 0 || j >= 0 || carry)
+	{
+		int d1 = (i >= 0) ? s1[i] - '0' : 0;
+		int d2 = (j >= 0) ? s2[j] - '0' : 0;
+		int sum = d1 + d2 + carry;
+		result += (sum % 10) + '0';
+		carry = sum / 10;
+		i--;
+		j--;
+	}
+	std::reverse(result.begin(), result.end());
+	_str = result;
 	return *this;
 }
 
@@ -52,40 +86,6 @@ bigint	bigint::operator++(int)
 	return tmp;
 }
 
-bigint	bigint::operator+(const bigint& other) const
-{
-	bigint tmp(*this);
-	tmp += other;
-	return tmp;
-}
-
-bigint&	bigint::operator+=(const bigint& other)
-{
-	std::string s1 = _str;
-	std::string s2 = other.getString();
-
-	int	i = s1.size() - 1;
-	int j = s2.size() - 1;
-	int carry = 0;
-
-	std::string result;
-
-	while (i >= 0 || j >= 0 || carry)
-	{
-		int d1 = (i >= 0) ? s1[i] - '0' : 0;
-		int d2 = (j >= 0) ? s2[j] - '0' : 0;
-		int sum = d1 + d2 + carry;
-		result += (sum % 10) + '0';
-		carry = sum / 10;
-		i--;
-		j--;
-	}
-	
-	std::reverse(result.begin(), result.end());
-	_str = result;
-	return *this;
-}
-
 bigint	bigint::operator<<(unsigned int n) const
 {
 	bigint tmp(*this);
@@ -95,14 +95,14 @@ bigint	bigint::operator<<(unsigned int n) const
 	return tmp;
 }
 
-bigint&	bigint::operator<<=(unsigned int n)
+bigint& bigint::operator<<=(unsigned int n)
 {
 	if (_str != "0")
 		_str.append(n, '0');
-	return *this;
+	return * this;
 }
 
-static unsigned long long	str_to_number(std::string str)
+static unsigned long long str_to_number(std::string str)
 {
 	unsigned long long n = 0;
 
@@ -110,7 +110,7 @@ static unsigned long long	str_to_number(std::string str)
 		return 0;
 	for (size_t i = 0; i < str.size(); i++)
 		n = n * 10 + (str[i] - '0');
-	return n;
+	return n;	
 }
 
 bigint&	bigint::operator>>=(const bigint& other)
@@ -156,7 +156,7 @@ bool	bigint::operator>=(const bigint& other) const
 	return (!(*this < other));
 }
 
-std::ostream&	operator<<(std::ostream& os, const bigint& toPrint)
+std::ostream& operator<<(std::ostream& os, const bigint& toPrint)
 {
 	os << toPrint.getString();
 	return os;
