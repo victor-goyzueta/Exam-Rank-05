@@ -16,7 +16,6 @@ class vect2
 
 		vect2&	operator=(const vect2& other);
 
-		//why const without &, and & without const?
 		int&	operator[](int index);
 		int		operator[](int index) const;
 
@@ -26,22 +25,20 @@ class vect2
 		vect2&	operator--();
 		vect2	operator--(int);
 
-		vect2	operator+(const vect2& other) const;
-		vect2&	operator+=(const vect2& other);
+		vect2	operator+(const vect2& toAdd) const;
+		vect2&	operator+=(const vect2& toAdd);
 
-		vect2	operator-(const vect2& other) const;
-		vect2&	operator-=(const vect2& other);
+		vect2	operator-(const vect2& toSub) const;
+		vect2&	operator-=(const vect2& toSub);
 
-		vect2	operator*(int n) const;
-		vect2&	operator*=(int n);
+		vect2	operator*(int toMult) const;
+		vect2&	operator*=(int toMult);
 
 		bool	operator==(const vect2& other) const;
 		bool	operator!=(const vect2& other) const;
 
-		//why const, if make it vect2 to negative?
 		vect2	operator-() const;
 };
 
-//why is out of class?
 vect2	operator*(int num, const vect2& toMult);
 std::ostream&	operator<<(std::ostream& os, const vect2& toPrint);
