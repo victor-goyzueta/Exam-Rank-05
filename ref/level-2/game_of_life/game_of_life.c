@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   game_of_life.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: luferna3 <luferna3@student.42.fr>          +#+  +:+       +#+        */
+/*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/16 04:00:08 by luferna3          #+#    #+#             */
-/*   Updated: 2026/03/19 09:40:49 by luferna3         ###   ########.fr       */
+/*   Updated: 2026/10/21 23:23:36 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ int main(int ac, char const *av[])
 	{
 		if (c == 'x')
 			pencil = !pencil;
-		if (c == 'a' && x > 0)
+		else if (c == 'a' && x > 0)
 			x--;
 		else if (c == 'd' && x < width - 1)
 			x++;
