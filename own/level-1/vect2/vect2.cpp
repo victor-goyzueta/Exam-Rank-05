@@ -128,7 +128,7 @@ vect2	vect2::operator-() const
 	vect2	tmp(*this);
 
 	tmp._x = -_x;
-	tmp._y = _y;
+	tmp._y = -_y;
 	return tmp;
 }
 
