@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <ostream>
 
 class vect2
 {
@@ -16,8 +17,8 @@ class vect2
 
 		vect2&	operator=(const vect2& other);
 
-		int&	operator[](int index);
 		int		operator[](int index) const;
+		int&	operator[](int index);
 
 		vect2&	operator++();
 		vect2	operator++(int);
@@ -40,5 +41,5 @@ class vect2
 		vect2	operator-() const;
 };
 
-vect2	operator*(int num, const vect2& toMult);
+vect2			operator*(int n, const vect2& toMult);
 std::ostream&	operator<<(std::ostream& os, const vect2& toPrint);

@@ -6,7 +6,7 @@
 /*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/09 01:56:22 by luferna3          #+#    #+#             */
-/*   Updated: 2026/10/20 00:20:02 by vgoyzuet         ###   ########.fr       */
+/*   Updated: 2026/10/21 16:37:39 by vgoyzuet         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,17 @@ class vect2
 	private:
 		int _x;
 		int _y;
+
 	public:
 		vect2();
 		vect2(int x, int y);
-		vect2(const vect2& other);
+		vect2(const vect2& copy);
 		~vect2();
 		
 		vect2&	operator=(const vect2& other);
 		
-		int&	operator[](int index);
 		int		operator[](int index) const;
+		int&	operator[](int index);
 
 		vect2&	operator++();
 		vect2	operator++(int);
