@@ -2,18 +2,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int		width, height;
+int width, height;
 
-int		count(char *board, int x, int y)
+int	count(char *board, int x, int y)
 {
 	int nx, ny, dx, dy, count = 0;
-
 	for (dy = -1; dy <= 1; dy++)
 	{
 		for (dx = -1; dx <= 1; dx++)
 		{
 			if (!dx && !dy)
-				continue;
+				continue ;
 			nx = x + dx;
 			ny = y + dy;
 			if (nx >= 0 && ny >= 0 && nx < width && ny < height)
@@ -25,7 +24,7 @@ int		count(char *board, int x, int y)
 
 void	iterate(char **board)
 {
-	char	*newboard = calloc(width * height, 1);
+	char *newboard = calloc(width * height, sizeof(char));
 
 	for (int y = 0; y < height; y++)
 	{
@@ -42,36 +41,37 @@ void	iterate(char **board)
 	*board = newboard;
 }
 
-void	print(char *board)
+void	printboard(char *board)
 {
-	int i = 0;
-
-	while (i < width * height)
+	for (int i = 0; i < (width * height); i++)
 	{
 		if (board[i])
-			printf("0");
+			putchar('0');
 		else
-			printf(" ");
+			putchar(' ');
 		if ((i + 1) % width == 0)
-			printf("\n");
-		i++;
+			putchar('\n');
 	}
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
 	if (argc != 4)
 		return 1;
+	
 	width = atoi(argv[1]);
 	height = atoi(argv[2]);
 	int iter = atoi(argv[3]);
 
 	char *board = calloc(width * height, sizeof(char));
 
-	int x = 0, y = 0, pen = 0;
+	int x = 0;
+	int y = 0;
+	int pen = 0;
+
 	char c;
 
-	while (read(0, &c, 1) > 0)
+	while ((read(0, &c, 1)) > 0)
 	{
 		if (c == 'x')
 			pen = !pen;
@@ -88,7 +88,7 @@ int main(int argc, char **argv)
 	}
 	while (iter--)
 		iterate(&board);
-	print(board);
+	printboard(board);
 	free(board);
 	return 0;
 }
