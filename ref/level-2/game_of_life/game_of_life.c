@@ -1,233 +1,94 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   game_of_life.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: vgoyzuet <vgoyzuet@student.42madrid.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/16 04:00:08 by luferna3          #+#    #+#             */
-/*   Updated: 2026/10/21 23:23:36 by vgoyzuet         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include <unistd.h>
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 
-static void	printboard(char *board, int width, int height)
+int		width, height;
+
+int		count(char *board, int x, int y)
 {
+	int nx, ny, dx, dy, count = 0;
+
+	for (dy = -1; dy <= 1; dy++)
+	{
+		for (dx = -1; dx <= 1; dx++)
+		{
+			if (!dx && !dy)
+				continue;
+			nx = x + dx;
+			ny = y + dy;
+			if (nx >= 0 && ny >= 0 && nx < width && ny < height)
+				count += board[ny * width + nx];
+		}
+	}
+	return count;
+}
+
+void	iterate(char **board)
+{
+	char	*newboard = calloc(width * height, 1);
+
 	for (int y = 0; y < height; y++)
 	{
 		for (int x = 0; x < width; x++)
 		{
-			if (board[y * width + x])
-				putchar('0');
-			else
-				putchar(' ');
+			int n = count(*board, x, y);
+			if ((*board)[y * width + x] && (n == 2 || n == 3))
+				newboard[y * width + x] = 1;
+			else if (!(*board)[y * width + x] && n == 3)
+				newboard[y * width + x] = 1;
 		}
-		putchar('\n');
 	}
+	free(*board);
+	*board = newboard;
 }
 
-static int	countneighbours(char *board, int width, int height, int x, int y)
+void	print(char *board)
 {
-	int	count = 0;
-	for (int dy = -1; dy <= 1; dy++)
+	int i = 0;
+
+	while (i < width * height)
 	{
-		for (int dx = -1; dx <= 1; dx++)
-		{
-			if (dx == 0 && dy == 0)
-				continue ;
-			int neighbour_x = x + dx;
-			int neighbour_y = y + dy;
-			if ((neighbour_x >= 0 && neighbour_x < width) &&
-				neighbour_y >= 0 && neighbour_y < height)
-			{
-				count += board[neighbour_y * width + neighbour_x];
-			}
-		}
-	}
-	return (count);
-}
-
-static void	step(char *board, char *nextboard, int width, int height)
-{
-	for (int y = 0; y < height; y++)
-	{
-		for (int x = 0; x < width; x++)
-		{
-			int n = countneighbours(board, width, height, x, y);
-			if (board[y * width + x])
-			{
-				if (n == 2 || n == 3)
-					nextboard[y * width + x] = 1;
-				else
-					nextboard[y * width + x] = 0;
-			}
-			else
-			{
-				if (n == 3)
-					nextboard[y * width + x] = 1;
-				else
-					nextboard[y * width + x] = 0;
-			}
-		}
+		if (board[i])
+			printf("0");
+		else
+			printf(" ");
+		if ((i + 1) % width == 0)
+			printf("\n");
+		i++;
 	}
 }
 
-int main(int ac, char const *av[])
+int main(int argc, char **argv)
 {
-	if (ac != 4)
-		return (1);
-	
-	int width = atoi(av[1]);
-	int height = atoi(av[2]);
-	int iter = atoi(av[3]);
+	if (argc != 4)
+		return 1;
+	width = atoi(argv[1]);
+	height = atoi(argv[2]);
+	int iter = atoi(argv[3]);
 
-	char	*board = calloc(width * height, 1);
-	char	*nextboard = calloc(width * height, 1);
+	char *board = calloc(width * height, sizeof(char));
 
-	if (!board || !nextboard)
-		return (1);
-	
-	int x = 0, y = 0, pencil = 0;
+	int x = 0, y = 0, pen = 0;
 	char c;
-	
+
 	while (read(0, &c, 1) > 0)
 	{
 		if (c == 'x')
-			pencil = !pencil;
-		else if (c == 'a' && x > 0)
-			x--;
-		else if (c == 'd' && x < width - 1)
-			x++;
+			pen = !pen;
 		else if (c == 'w' && y > 0)
 			y--;
 		else if (c == 's' && y < height - 1)
 			y++;
-		if (pencil)
+		else if (c == 'a' && x > 0)
+			x--;
+		else if (c == 'd' && x < width - 1)
+			x++;
+		if (pen)
 			board[y * width + x] = 1;
 	}
-
-	for (int i = 0; i < iter; i++)
-	{
-		step(board, nextboard, width, height);
-		char *tmp = board;
-		board = nextboard;
-		nextboard = tmp;
-	}
-	printboard(board, width, height);
+	while (iter--)
+		iterate(&board);
+	print(board);
 	free(board);
-	free(nextboard);
 	return 0;
 }
-
-// void	printboard(char *board, int width, int height)
-// {
-// 	for (int y = 0; y < height; y++)
-// 	{
-// 		for (int x = 0; x < width; x++)
-// 		{
-// 			if (board[y * width + x])
-// 				putchar('0');
-// 			else
-// 				putchar(' ');
-// 		}
-// 		putchar('\n');
-// 	}
-// }
-
-// int	countneighbours(char *board, int width, int height, int x, int y)
-// {
-// 	int count = 0;
-	
-// 	for (int dy = -1; dy <= 1; dy++)
-// 	{
-// 		for (int dx = -1; dx <= 1; dx++)
-// 		{
-// 			if (dx == 0 && dy == 0)
-// 				continue;
-// 			int neighbour_x = x + dx;
-// 			int neighbour_y = y + dy;
-// 			if (neighbour_x >= 0 && neighbour_x < width
-// 				&& neighbour_y >= 0 && neighbour_y < height)
-// 			{
-// 				count += board[neighbour_y * width + neighbour_x];
-// 			}
-// 		}
-// 	}
-// 	return (count);
-// }
-
-// void	step(char *board, char *nextboard, int width, int height)
-// {
-// 	for (int y = 0; y < height; y++)
-// 	{
-// 		for (int x = 0; x < width; x++)
-// 		{
-// 			int n = countneighbours(board, width, height, x, y);
-// 			if (board[y * width + x])
-// 			{
-// 				if (n == 2 || n == 3)
-// 					nextboard[y * width + x] = 1;
-// 				else
-// 					nextboard[y * width + x] = 0;
-// 			}
-// 			else
-// 			{
-// 				if (n == 3)
-// 					nextboard[y * width + x] = 1;
-// 				else
-// 					nextboard[y * width + x] = 0;
-// 			}
-// 		}
-// 	}
-// }
-
-// int main(int ac, char const *av[])
-// {
-// 	if (ac != 4)
-// 		return 1;
-	
-// 	int width = atoi(av[1]);
-// 	int height = atoi(av[2]);
-// 	int iter = atoi(av[3]);
-	
-// 	char *board = calloc(width * height, 1);
-// 	char *nextboard = calloc(width * height, 1);
-
-// 	if (!board || !nextboard)
-// 		return 1;
-	
-// 	int x = 0, y = 0, pencil = 0;
-// 	char c;
-
-// 	while (read(0, &c, 1) > 0)
-// 	{
-// 		if (c == 'x')
-// 			pencil = !pencil;
-// 		if (c == 'a' && x > 0)
-// 			x--;
-// 		else if (c == 'd' && x <= width)
-// 			x++;
-// 		else if (c == 's' && y > 0)
-// 			y--;
-// 		else if (c == 'w' && y <= height)
-// 			y++;
-// 		if (pencil)
-// 			board[y * width + x] = 1;
-// 	}
-
-// 	for (int i = 0; i < iter; i++)
-// 	{
-// 		step(board, nextboard, width, height);
-// 		char *tmp = board;
-// 		board = nextboard;
-// 		nextboard = tmp;
-// 	}
-// 	printboard(board, width, height);
-// 	free(board);
-// 	free(nextboard);
-// 	return 0;
-// }
-
