@@ -6,7 +6,20 @@ int width, height;
 
 int	count(char *board, int x, int y)
 {
-	//
+	int nx, ny, dx, dy, count = 0;
+	for (dy = -1; dy <= 1; dy++)
+	{
+		for (dx = -1; dx <= 1; dx++)
+		{
+			if (!dx && !dy)
+				continue ;
+			nx = x + dx;
+			ny = y + dy;
+			if (nx >= 0 && ny >= 0 && nx < width && ny < height)
+				count += board[ny * width + nx];
+		}
+	}
+	return count;
 }
 
 void	iterate(char **board)
@@ -18,9 +31,12 @@ void	iterate(char **board)
 		for (int x = 0; x < width; x++)
 		{
 			int n = count(board, x, y);
+			if ((*board)[y * width + x] && (n == 2 || n == 3))
+				newboard[y * width + x] = 1;
+			else if (!(*board)[y * width + x] && n == 3)
+				newboard[y * width + x] = 1;
 		}
 	}
-	
 	free(*board);
 	*board = newboard;
 }
