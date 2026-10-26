@@ -2,11 +2,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int	width, height;
+int width, height;
 
 int	count(char *board, int x, int y)
 {
-	int nx, ny, dx, dy, count = 0;
+	int dx, dy, nx, ny, count = 0;
+
 	for (dy = -1; dy <= 1; dy++)
 	{
 		for (dx = -1; dx <= 1; dx++)
@@ -15,7 +16,7 @@ int	count(char *board, int x, int y)
 				continue ;
 			nx = x + dx;
 			ny = y + dy;
-			if (nx >= 0 && ny >= 0 && nx < width && ny < height)
+			if (nx > 0 && ny > 0 && nx < width && ny < height)
 				count += board[ny * width + nx];
 		}
 	}
@@ -24,8 +25,8 @@ int	count(char *board, int x, int y)
 
 void	iterate(char **board)
 {
-	char *newboar = calloc(width * height, sizeof(char));
-	if (!newboar)
+	char *newboard = calloc(width * height, sizeof(char));
+	if (!newboard)
 	{
 		free(*board);
 		exit(EXIT_FAILURE);
@@ -36,18 +37,18 @@ void	iterate(char **board)
 		{
 			int n = count(*board, x, y);
 			if ((*board)[y * width + x] && (n == 2 || n == 3))
-				newboar[y * width + x] = 1;
+				newboard[y * width + x] = 1;
 			else if (!(*board)[y * width + x] && n == 3)
-				newboar[y * width + x] = 1;
+				newboard[y * width + x] = 1;
 		}
 	}
 	free(*board);
-	*board = newboar;
+	*board = newboard;
 }
 
-void	prinntboard(char *board)
+void	printboard(char *board)
 {
-	for (size_t i = 0; i < (width * height); i++)
+	for (int i = 0; i < width * height; i++)
 	{
 		if (board[i])
 			putchar('0');
@@ -67,35 +68,33 @@ int	main(int argc, char **argv)
 	height = atoi(argv[2]);
 	int iter = atoi(argv[3]);
 
-	int x = 0;
-	int y = 0;
-	int pen = 0;
-
 	char *board = calloc(width * height, sizeof(char));
 	if (!board)
 		return 1;
 
-	char c;
+	int x = 0;
+	int y = 0;
+	int pen = 0;
 
+	char c;
 	while ((read(0, &c, 1)) > 0)
 	{
 		if (c == 'x')
 			pen = !pen;
-		else if (c == 'w' && x > 0)
-			x--;
-		else if (c == 's' && x < width - 1)
-			x++;
-		else if (c == 'a' && y > 0)
+		else if (c == 'w' && y > 0)
 			y--;
-		else if (c == 'd' && y < height - 1)
+		else if (c == 's' && y < height - 1)
 			y++;
+		else if (c == 'a' && x > 0)
+			x--;
+		else if (c == 'd' && x < width - 1)
+			x++;
 		if (pen)
 			board[y * width + x] = 1;
 	}
-
 	while (iter--)
 		iterate(&board);
 	printboard(board);
 	free(board);
-	return 0;	
+	return 0;
 }
