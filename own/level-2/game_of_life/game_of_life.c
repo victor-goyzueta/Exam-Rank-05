@@ -16,7 +16,7 @@ int	count(char *board, int x, int y)
 				continue ;
 			nx = x + dx;
 			ny = y + dy;
-			if (nx > 0 && ny > 0 && nx < width && ny < height)
+			if (nx >= 0 && ny >= 0 && nx < width && ny < height)
 				count += board[ny * width + nx];
 		}
 	}
@@ -46,7 +46,7 @@ void	iterate(char **board)
 	*board = newboard;
 }
 
-void	printboard(char *board)
+void	printboard(char * board)
 {
 	for (int i = 0; i < width * height; i++)
 	{
@@ -55,7 +55,7 @@ void	printboard(char *board)
 		else
 			putchar(' ');
 		if ((i + 1) % width == 0)
-			putchar('\n');
+			putchar('\n'); 
 	}
 }
 
@@ -63,7 +63,6 @@ int	main(int argc, char **argv)
 {
 	if (argc != 4)
 		return 1;
-	
 	width = atoi(argv[1]);
 	height = atoi(argv[2]);
 	int iter = atoi(argv[3]);
@@ -71,11 +70,11 @@ int	main(int argc, char **argv)
 	char *board = calloc(width * height, sizeof(char));
 	if (!board)
 		return 1;
-
+	
 	int x = 0;
 	int y = 0;
 	int pen = 0;
-
+	
 	char c;
 	while ((read(0, &c, 1)) > 0)
 	{
