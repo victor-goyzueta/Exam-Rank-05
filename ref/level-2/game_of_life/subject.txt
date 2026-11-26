@@ -43,7 +43,7 @@ $> echo 'dxss' | ./a.out 3 3 1 | cat -e
    $
 000$
    $
-$> echo 'dxss' | ./a.out 3 3 1 | cat -e
+$> echo 'dxss' | ./a.out 3 3 2 | cat -e
  0 $
  0 $
-
+ 0 $

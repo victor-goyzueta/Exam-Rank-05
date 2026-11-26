@@ -3,6 +3,7 @@
 
 int	solve(FILE *fp)
 {
+<<<<<<< HEAD
 	int height, width = 0, max = 0, mx = 0, my = 0, err = 0;
 	char e, o, f;
 
@@ -49,6 +50,16 @@ int	solve(FILE *fp)
 }
 
 int main(int argc, char **argv)
+=======
+	int height, width, max, mx, my, err = 0;
+	char e, o, f;
+
+	if (fscanf(fp, "%d %c %c %c", &h, &e, &o, &f) != 4)
+		return 1;
+}
+
+int	main(int argc, char **argv)
+>>>>>>> 63591f14d1e1a83f896463cb39acd71dc63dc651
 {
 	if (argc == 1)
 	{
@@ -62,12 +73,22 @@ int main(int argc, char **argv)
 			FILE *fp = fopen(argv[i], "r");
 
 			if (!fp || solve(fp) != 0)
+<<<<<<< HEAD
 				fputs("map error\n", stderr);
 			if (fp)
 				close(fp);
+=======
+				return 1;
+			if (fp)
+				fclose(fp);
+>>>>>>> 63591f14d1e1a83f896463cb39acd71dc63dc651
 			if (i < argc - 1)
 				fputs("\n", stdout);
 		}
 	}
 	return 0;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 63591f14d1e1a83f896463cb39acd71dc63dc651
